@@ -3,7 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>Nim Sokny - Web Developer Portfolio</title>
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                const preferredTheme = (savedTheme === 'light' || savedTheme === 'dark')
+                    ? savedTheme
+                    : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+                document.documentElement.setAttribute('data-theme', preferredTheme);
+            } catch (_) {}
+
+            try {
+                const savedLang = localStorage.getItem('lang');
+                if (savedLang === 'en' || savedLang === 'km') {
+                    document.documentElement.setAttribute('data-lang', savedLang);
+                    document.documentElement.lang = savedLang === 'km' ? 'km' : 'en';
+                }
+            } catch (_) {}
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -13,18 +34,28 @@
         <div class="container">
             <div class="nav-brand">NS</div>
             <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+                <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
+                <li><a href="#education" class="nav-link" data-i18n="nav.education">Education</a></li>
+                <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-actions">
+                <div class="nav-controls">
+                    <button id="languageToggle" class="nav-control" type="button" aria-label="Switch language" title="Language">
+                        <span class="lang-label" aria-hidden="true">EN</span>
+                    </button>
+                    <button id="themeToggle" class="nav-control" type="button" aria-label="Toggle theme" title="Theme">
+                        <i class="fas fa-sun" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="hamburger" role="button" tabindex="0" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </div>
     </nav>
@@ -33,16 +64,16 @@
     <section id="home" class="home">
         <div class="container">
             <div class="home-content fade-in">
-                <p class="home-greeting">Hello, I'm</p>
+                <p class="home-greeting" data-i18n="home.greeting">Hello, I'm</p>
                 <h1 class="home-name">Nim Sokny</h1>
-                <h2 class="home-title">Web Developer</h2>
-                <p class="home-description">Creating modern and responsive web experiences</p>
-                <a href="#contact" class="btn btn-primary">Get In Touch</a>
-                <a href="#projects" class="btn btn-secondary">View Projects</a>
+                <h2 class="home-title" data-i18n="home.title">Web Developer</h2>
+                <p class="home-description" data-i18n="home.description">Creating modern and responsive web experiences</p>
+                <a href="#contact" class="btn btn-primary" data-i18n="home.ctaContact">Get In Touch</a>
+                <a href="#projects" class="btn btn-secondary" data-i18n="home.ctaProjects">View Projects</a>
             </div>
             <div class="home-image fade-in">
                 <div class="profile-placeholder">
-                    <img src="img/image.png" alt="Profile Image">
+                    <img src="img/image.png" alt="Profile Image" data-i18n-alt="home.profileAlt">
                 </div>
             </div>
         </div>
@@ -51,15 +82,15 @@
     <!-- About Section -->
     <section id="about" class="about">
         <div class="container">
-            <h2 class="section-title fade-in">About Me</h2>
+            <h2 class="section-title fade-in" data-i18n="about.title">About Me</h2>
             <div class="about-content fade-in">
                 <div class="about-text">
-                    <p>
+                    <p data-i18n="about.p1">
                         I'm a passionate 19-year-old web developer with 2 years of experience in creating 
                         dynamic and user-friendly websites. Currently studying at Passerelles numériques Cambodia (PNC), 
                         I'm constantly expanding my knowledge and skills in web development.
                     </p>
-                    <p>
+                    <p data-i18n="about.p2">
                         I specialize in building responsive websites using HTML, CSS, and JavaScript. 
                         I love turning ideas into reality through clean code and modern design principles.
                     </p>
@@ -69,7 +100,7 @@
                                 <i class="fas fa-user"></i>
                             </div>
                             <div class="info-details">
-                                <span class="info-label">Full Name</span>
+                                <span class="info-label" data-i18n="about.fullName">Full Name</span>
                                 <span class="info-value">Nim Sokny</span>
                             </div>
                         </div>
@@ -78,8 +109,8 @@
                                 <i class="fas fa-birthday-cake"></i>
                             </div>
                             <div class="info-details">
-                                <span class="info-label">Age</span>
-                                <span class="info-value">19 years old</span>
+                                <span class="info-label" data-i18n="about.age">Age</span>
+                                <span class="info-value" data-i18n="about.ageValue">19 years old</span>
                             </div>
                         </div>
                         <div class="info-item">
@@ -87,8 +118,8 @@
                                 <i class="fas fa-laptop-code"></i>
                             </div>
                             <div class="info-details">
-                                <span class="info-label">Role</span>
-                                <span class="info-value">Web Developer</span>
+                                <span class="info-label" data-i18n="about.role">Role</span>
+                                <span class="info-value" data-i18n="about.roleValue">Web Developer</span>
                             </div>
                         </div>
                         <div class="info-item">
@@ -96,8 +127,8 @@
                                 <i class="fas fa-briefcase"></i>
                             </div>
                             <div class="info-details">
-                                <span class="info-label">Experience</span>
-                                <span class="info-value">2 years</span>
+                                <span class="info-label" data-i18n="about.experience">Experience</span>
+                                <span class="info-value" data-i18n="about.experienceValue">2 years</span>
                             </div>
                         </div>
                     </div>
@@ -109,151 +140,151 @@
     <!-- Skills Section -->
     <section id="skills" class="skills">
         <div class="container">
-            <h2 class="section-title fade-in">Skills</h2>
+            <h2 class="section-title fade-in" data-i18n="skills.title">Skills</h2>
             <div class="skills-grid fade-in">
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fab fa-html5"></i>
                     </div>
                     <h3>HTML5</h3>
-                    <p>Semantic markup and structure</p>
+                    <p data-i18n="skills.htmlDesc">Semantic markup and structure</p>
                 </div>
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fab fa-css3-alt"></i>
                     </div>
                     <h3>CSS3</h3>
-                    <p>Styling and responsive design</p>
+                    <p data-i18n="skills.cssDesc">Styling and responsive design</p>
                 </div>
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fab fa-js"></i>
                     </div>
                     <h3>JavaScript</h3>
-                    <p>Interactive web functionality</p>
+                    <p data-i18n="skills.jsDesc">Interactive web functionality</p>
                 </div>
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fas fa-code"></i>
                     </div>
                     <h3>TypeScript</h3>
-                    <p>Type-safe JavaScript</p>
+                    <p data-i18n="skills.tsDesc">Type-safe JavaScript</p>
                 </div>
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fab fa-bootstrap"></i>
                     </div>
                     <h3>Bootstrap</h3>
-                    <p>Framework for rapid development</p>
+                    <p data-i18n="skills.bootstrapDesc">Framework for rapid development</p>
                 </div>
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fas fa-mobile-alt"></i>
                     </div>
-                    <h3>Responsive Design</h3>
-                    <p>Mobile-first approach</p>
+                    <h3 data-i18n="skills.responsiveTitle">Responsive Design</h3>
+                    <p data-i18n="skills.responsiveDesc">Mobile-first approach</p>
                 </div>
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fas fa-code"></i>
                     </div>
-                    <h3>Clean Code</h3>
-                    <p>Best practices and standards</p>
+                    <h3 data-i18n="skills.cleanCodeTitle">Clean Code</h3>
+                    <p data-i18n="skills.cleanCodeDesc">Best practices and standards</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-sass"></i>
                     </div>
                     <h3>SASS</h3>
-                    <p>CSS preprocessor</p>
+                    <p data-i18n="skills.sassDesc">CSS preprocessor</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-css3"></i>
                     </div>
                     <h3>Tailwind CSS</h3>
-                    <p>Utility-first CSS framework</p>
+                    <p data-i18n="skills.tailwindDesc">Utility-first CSS framework</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-vuejs"></i>
                     </div>
                     <h3>Vue.js</h3>
-                    <p>Progressive JavaScript framework</p>
+                    <p data-i18n="skills.vueDesc">Progressive JavaScript framework</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-node-js"></i>
                     </div>
                     <h3>Node.js</h3>
-                    <p>JavaScript runtime</p>
+                    <p data-i18n="skills.nodeDesc">JavaScript runtime</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-laravel"></i>
                     </div>
                     <h3>Laravel</h3>
-                    <p>PHP web framework</p>
+                    <p data-i18n="skills.laravelDesc">PHP web framework</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-php"></i>
                     </div>
                     <h3>PHP</h3>
-                    <p>Server-side scripting</p>
+                    <p data-i18n="skills.phpDesc">Server-side scripting</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-python"></i>
                     </div>
                     <h3>Python</h3>
-                    <p>General-purpose programming</p>
+                    <p data-i18n="skills.pythonDesc">General-purpose programming</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fas fa-database"></i>
                     </div>
                     <h3>MySQL</h3>
-                    <p>Relational database management</p>
+                    <p data-i18n="skills.mysqlDesc">Relational database management</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fas fa-server"></i>
                     </div>
                     <h3>MongoDB</h3>
-                    <p>NoSQL database</p>
+                    <p data-i18n="skills.mongoDesc">NoSQL database</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-aws"></i>
                     </div>
                     <h3>AWS</h3>
-                    <p>Cloud computing services</p>
+                    <p data-i18n="skills.awsDesc">Cloud computing services</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-github"></i>
                     </div>
                     <h3>GitHub</h3>
-                    <p>Version control and collaboration</p>
+                    <p data-i18n="skills.githubDesc">Version control and collaboration</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fab fa-wordpress"></i>
                     </div>
                     <h3>WordPress</h3>
-                    <p>Content management system</p>
+                    <p data-i18n="skills.wordpressDesc">Content management system</p>
                 </div>
                 <div class="skill-card hidden-skill">
                     <div class="skill-icon">
                         <i class="fas fa-pen-ruler"></i>
                     </div>
-                    <h3>UX/UI Design Tools</h3>
-                    <p>Figma, Adobe XD, Sketch</p>
+                    <h3 data-i18n="skills.uxTitle">UX/UI Design Tools</h3>
+                    <p data-i18n="skills.uxDesc">Figma, Adobe XD, Sketch</p>
                 </div>
             </div>
             <div class="skills-toggle">
-                <button id="seeMoreBtn" class="btn btn-secondary">See More Skills</button>
+                <button id="seeMoreBtn" class="btn btn-secondary" data-i18n="skills.toggleMore">See More Skills</button>
             </div>
         </div>
     </section>
@@ -261,16 +292,16 @@
     <!-- Experience Section -->
     <section id="experience" class="experience">
         <div class="container">
-            <h2 class="section-title fade-in">Experience</h2>
+            <h2 class="section-title fade-in" data-i18n="experience.title">Experience</h2>
             <div class="experience-content fade-in">
                 <div class="experience-item">
                     <div class="experience-icon">
                         <i class="fas fa-briefcase"></i>
                     </div>
                     <div class="experience-details">
-                        <h3>Web Developer</h3>
-                        <p class="experience-duration">2 Years Experience</p>
-                        <p class="experience-description">
+                        <h3 data-i18n="experience.roleTitle">Web Developer</h3>
+                        <p class="experience-duration" data-i18n="experience.duration">2 Years Experience</p>
+                        <p class="experience-description" data-i18n="experience.description">
                             Developed and maintained multiple websites, ensuring responsive design and 
                             optimal user experience. Collaborated with teams to deliver high-quality 
                             web solutions using modern technologies.
@@ -284,16 +315,16 @@
     <!-- Education Section -->
     <section id="education" class="education">
         <div class="container">
-            <h2 class="section-title fade-in">Education</h2>
+            <h2 class="section-title fade-in" data-i18n="education.title">Education</h2>
             <div class="education-content fade-in">
                 <div class="education-item">
                     <div class="education-icon">
                         <i class="fas fa-graduation-cap"></i>
                     </div>
                     <div class="education-details">
-                        <h3>Passerelles numériques Cambodia (PNC)</h3>
-                        <p class="education-duration">Currently Studying</p>
-                        <p class="education-description">
+                        <h3 data-i18n="education.school">Passerelles numériques Cambodia (PNC)</h3>
+                        <p class="education-duration" data-i18n="education.duration">Currently Studying</p>
+                        <p class="education-description" data-i18n="education.description">
                             Pursuing comprehensive training in IT and web development, 
                             gaining strong foundations in programming, database management, 
                             and modern web technologies.
@@ -307,23 +338,23 @@
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title fade-in">Projects</h2>
+            <h2 class="section-title fade-in" data-i18n="projects.title">Projects</h2>
             <div class="projects-grid fade-in">
                 <div class="project-card">
                     <div class="project-image">
                         <i class="fas fa-globe"></i>
                     </div>
                     <div class="project-content">
-                        <h3>Personal Portfolio</h3>
-                        <p>A modern, responsive portfolio website showcasing skills and projects.</p>
+                        <h3 data-i18n="projects.portfolioTitle">Personal Portfolio</h3>
+                        <p data-i18n="projects.portfolioDesc">A modern, responsive portfolio website showcasing skills and projects.</p>
                         <div class="project-tech">
                             <span>HTML</span>
                             <span>CSS</span>
                             <span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span></a>
                         </div>
                     </div>
                 </div>
@@ -332,16 +363,16 @@
                         <i class="fas fa-shopping-cart"></i>
                     </div>
                     <div class="project-content">
-                        <h3>E-commerce Website</h3>
-                        <p>A responsive e-commerce platform with product listings and cart functionality.</p>
+                        <h3 data-i18n="projects.ecommerceTitle">E-commerce Website</h3>
+                        <p data-i18n="projects.ecommerceDesc">A responsive e-commerce platform with product listings and cart functionality.</p>
                         <div class="project-tech">
                             <span>HTML</span>
                             <span>CSS</span>
                             <span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span></a>
                         </div>
                     </div>
                 </div>
@@ -350,16 +381,16 @@
                         <i class="fas fa-tasks"></i>
                     </div>
                     <div class="project-content">
-                        <h3>Task Management App</h3>
-                        <p>An interactive task management application with CRUD operations.</p>
+                        <h3 data-i18n="projects.taskTitle">Task Management App</h3>
+                        <p data-i18n="projects.taskDesc">An interactive task management application with CRUD operations.</p>
                         <div class="project-tech">
                             <span>HTML</span>
                             <span>CSS</span>
                             <span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span></a>
                         </div>
                     </div>
                 </div>
@@ -368,16 +399,16 @@
                         <i class="fas fa-home"></i>
                     </div>
                     <div class="project-content">
-                        <h3>Rental Service (VC1)</h3>
-                        <p>A rental service platform for property management and booking.</p>
+                        <h3 data-i18n="projects.rentalTitle">Rental Service (VC1)</h3>
+                        <p data-i18n="projects.rentalDesc">A rental service platform for property management and booking.</p>
                         <div class="project-tech">
                             <span>Vue.js</span>
                             <span>Node.js</span>
                             <span>MongoDB</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="https://github.com/deth2026/Rental_Service.git" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="https://github.com/deth2026/Rental_Service.git" class="project-link" target="_blank"><i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span></a>
                         </div>
                     </div>
                 </div>
@@ -386,16 +417,16 @@
                         <i class="fas fa-cloud"></i>
                     </div>
                     <div class="project-content">
-                        <h3>Cloud Hosting (Deployment)</h3>
-                        <p>Cloud hosting solution with automated deployment and scaling.</p>
+                        <h3 data-i18n="projects.cloudTitle">Cloud Hosting (Deployment)</h3>
+                        <p data-i18n="projects.cloudDesc">Cloud hosting solution with automated deployment and scaling.</p>
                         <div class="project-tech">
                             <span>AWS</span>
                             <span>Docker</span>
                             <span>CI/CD</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span></a>
                         </div>
                     </div>
                 </div>
@@ -404,16 +435,16 @@
                         <i class="fas fa-paw"></i>
                     </div>
                     <div class="project-content">
-                        <h3>UX/UI Design (Pets Selling)</h3>
-                        <p>User-friendly pet selling platform with modern UI/UX design.</p>
+                        <h3 data-i18n="projects.petTitle">UX/UI Design (Pets Selling)</h3>
+                        <p data-i18n="projects.petDesc">User-friendly pet selling platform with modern UI/UX design.</p>
                         <div class="project-tech">
                             <span>Figma</span>
                             <span>HTML</span>
                             <span>CSS</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span></a>
                         </div>
                     </div>
                 </div>
@@ -422,22 +453,22 @@
                         <i class="fas fa-music"></i>
                     </div>
                     <div class="project-content">
-                        <h3>JavaScript (Music Player)</h3>
-                        <p>Interactive music player with playlist management and controls.</p>
+                        <h3 data-i18n="projects.musicTitle">JavaScript (Music Player)</h3>
+                        <p data-i18n="projects.musicDesc">Interactive music player with playlist management and controls.</p>
                         <div class="project-tech">
                             <span>JavaScript</span>
                             <span>HTML5</span>
                             <span>CSS3</span>
                         </div>
                         <div class="project-links">
-                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="#" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i> <span data-i18n="projects.liveDemo">Live Demo</span></a>
+                            <a href="#" class="project-link" target="_blank"><i class="fab fa-github"></i> <span data-i18n="projects.github">GitHub</span></a>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="projects-toggle">
-                <button id="seeMoreProjectsBtn" class="btn btn-secondary">See More Projects</button>
+                <button id="seeMoreProjectsBtn" class="btn btn-secondary" data-i18n="projects.toggleMore">See More Projects</button>
             </div>
         </div>
     </section>
@@ -445,7 +476,7 @@
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <div class="container">
-            <h2 class="section-title fade-in">Contact Me</h2>
+            <h2 class="section-title fade-in" data-i18n="contact.title">Contact Me</h2>
             <div class="contact-content fade-in">
                 <div class="contact-info">
                     <div class="contact-item">
@@ -453,7 +484,7 @@
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div class="contact-details">
-                            <h3>Email</h3>
+                            <h3 data-i18n="contact.email">Email</h3>
                             <p>sokny.nim@student.passerellesnumeriques.org</p>
                         </div>
                     </div>
@@ -462,8 +493,8 @@
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div class="contact-details">
-                            <h3>Location</h3>
-                            <p>Phnom Penh, Cambodia</p>
+                            <h3 data-i18n="contact.location">Location</h3>
+                            <p data-i18n="contact.locationValue">Phnom Penh, Cambodia</p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -471,22 +502,22 @@
                             <i class="fas fa-phone"></i>
                         </div>
                         <div class="contact-details">
-                            <h3>Phone</h3>
+                            <h3 data-i18n="contact.phone">Phone</h3>
                             <p>+855 71 72 80 292</p>
                         </div>
                     </div>
                 </div>
                 <form class="contact-form" id="contactForm">
                     <div class="form-group">
-                        <input type="text" id="name" placeholder="Your Name" required>
+                        <input type="text" id="name" placeholder="Your Name" data-i18n-placeholder="contact.placeholderName" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" placeholder="Your Email" required>
+                        <input type="email" id="email" placeholder="Your Email" data-i18n-placeholder="contact.placeholderEmail" required>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+                        <textarea id="message" placeholder="Your Message" data-i18n-placeholder="contact.placeholderMessage" rows="5" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="contact.sendButton">Send Message</button>
                 </form>
             </div>
         </div>
@@ -496,11 +527,11 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p>&copy; 2024 Nim Sokny. All rights reserved.</p>
+                <p data-i18n="footer.rights">&copy; 2024 Nim Sokny. All rights reserved.</p>
                 <div class="social-links">
                     <a href="https://www.facebook.com/share/18RtCUvFMm/" class="social-link"><i class="fab fa-facebook-f"></i></a>
                     <a href="https://www.linkedin.com/in/sokny-nim-79ab4939a/" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="https://github.com/NimSokny" class="social-link"><i class="fab fa-github"></i></a>
                     <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
